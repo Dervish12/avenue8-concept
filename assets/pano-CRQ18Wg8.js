@@ -30,7 +30,7 @@ import{Bt as e,Ht as t,Q as n,Ut as r,Xt as i,cn as a,dt as o,en as s,r as c,st 
 #pano .pn-comp b{position:absolute;left:50%;top:50%;width:0;height:0;font-size:10px;font-weight:600}
 #pano .pn-comp b span{position:absolute;transform:translate(-50%,-160%)}
 #pano .pn-comp b:before{content:'';position:absolute;left:-3px;top:-15px;border:3px solid transparent;border-bottom:12px solid #d8b98a}
-#pano .pn-note{position:absolute;left:24px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:min(420px,70vw);font-size:11px;line-height:1.45;opacity:.72;pointer-events:none}
+#pano .pn-note{text-shadow:0 1px 8px #000c;position:absolute;left:24px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:min(420px,70vw);font-size:11px;line-height:1.45;opacity:.72;pointer-events:none}
 #pano .pn-hot{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;background:none;border:0;padding:6px;transition:opacity .3s}
 #pano .pn-hot .dot{width:34px;height:34px;border-radius:50%;border:1.5px solid #fff;background:#fff3;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 0 0 6px #ffffff1a;animation:pnPulse 2.4s ease-in-out infinite;display:grid;place-items:center;font-size:15px}
 #pano .pn-hot .tx{font-size:12px;padding:5px 10px;border-radius:99px;background:#0b0b0ccc;white-space:nowrap}
@@ -40,7 +40,10 @@ import{Bt as e,Ht as t,Q as n,Ut as r,Xt as i,cn as a,dt as o,en as s,r as c,st 
 #pano .pn-load{position:absolute;left:50%;top:calc(80px + env(safe-area-inset-top));transform:translateX(-50%);font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:0;transition:opacity .3s}
 #pano .pn-load.on{opacity:.8}
 @media (max-width:760px){
- #pano .pn-top{padding:calc(12px + env(safe-area-inset-top)) 14px 30px}
+ #pano .pn-top{display:block;padding:calc(12px + env(safe-area-inset-top)) 14px 30px}
+ #pano .pn-acts{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px}
+ #pano .pn-top>div:first-child{margin-top:50px}
+ #pano .pn-k{letter-spacing:.16em}
  #pano h3{font-size:19px}
  #pano .pn-btn{padding:0 12px;font-size:12px}
  #pano .pn-bot{grid-template-columns:1fr auto;grid-template-areas:'tod tod' 'rooms right';padding:24px 14px calc(12px + env(safe-area-inset-bottom));gap:10px}
@@ -53,7 +56,9 @@ import{Bt as e,Ht as t,Q as n,Ut as r,Xt as i,cn as a,dt as o,en as s,r as c,st 
 }
 @media (max-height:460px){#pano .pn-note{display:none}#pano .pn-top{padding-bottom:10px}#pano .pn-bot{padding-top:10px}}
 `,_=`varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,v=`uniform sampler2D tA; uniform sampler2D tB; uniform sampler2D tP; uniform float mixAB; uniform float fade; uniform float vig; varying vec2 vUv;
-void main(){ vec3 a = texture2D(tA, vUv).rgb, b = texture2D(tB, vUv).rgb, p = texture2D(tP, vUv).rgb; vec3 c = mix(mix(a, b, mixAB), p, fade); gl_FragColor = vec4(c, 1.); #include <colorspace_fragment> }`;function y({getLang:y=()=>`az`,units:b,unitName:ee=e=>e,onOpen:x,onClose:S,onTo3D:C,mobile:w=matchMedia(`(max-width:760px)`).matches}){let T=null,E=null,D,O,k,A,j=0,M=!1,N={unit:null,room:null,v:1,lon:0,lat:0,tLon:0,tLat:0,fov:72,tFov:72,vx:0,vy:0,drag:null,idle:0,gyro:null,busy:!1},P=new Map,F=w?6:10,I=new u(new Uint8Array([20,20,22,255]),1,1);I.needsUpdate=!0;let L=e=>h[y()]?h[y()][e]:h.az[e],R=(e,t)=>`assets/panos/${e}-${t}${w||Math.min(screen.width,screen.height)*devicePixelRatio<1100?`-m`:``}.webp`;function z(t){if(P.has(t)){let e=P.get(t);return P.delete(t),P.set(t,e),e.p}let r=new Promise((r,i)=>new s().load(t,t=>{t.colorSpace=e,t.generateMipmaps=!1,t.minFilter=n,t.magFilter=n,t.anisotropy=4,r(t)},void 0,i));for(P.set(t,{p:r});P.size>F;){let[e,t]=P.entries().next().value;P.delete(e),t.p.then(e=>{[A.uniforms.tA.value,A.uniforms.tB.value,A.uniforms.tP.value].includes(e)||e.dispose()}).catch(()=>{})}return r}async function B(){return T||(T=await fetch(`assets/panos/panos.json`).then(e=>e.json())),T}function V(){if(E)return;let n=document.createElement(`style`);n.textContent=g,document.head.appendChild(n),E=document.createElement(`div`),E.id=`pano`,E.setAttribute(`role`,`dialog`),E.setAttribute(`aria-modal`,`true`),E.setAttribute(`aria-hidden`,`true`),E.innerHTML=`<canvas></canvas><div class="pn-hots"></div>
+void main(){ vec3 a = texture2D(tA, vUv).rgb, b = texture2D(tB, vUv).rgb, p = texture2D(tP, vUv).rgb; vec3 c = mix(mix(a, b, mixAB), p, fade); gl_FragColor = vec4(c, 1.);
+#include <colorspace_fragment>
+}`;function y({getLang:y=()=>`az`,units:b,unitName:ee=e=>e,onOpen:x,onClose:S,onTo3D:C,mobile:w=matchMedia(`(max-width:760px)`).matches}){let T=null,E=null,D,O,k,A,j=0,M=!1,N={unit:null,room:null,v:1,lon:0,lat:0,tLon:0,tLat:0,fov:72,tFov:72,vx:0,vy:0,drag:null,idle:0,gyro:null,busy:!1},P=new Map,F=w?6:10,I=new u(new Uint8Array([20,20,22,255]),1,1);I.needsUpdate=!0;let L=e=>h[y()]?h[y()][e]:h.az[e],R=(e,t)=>`assets/panos/${e}-${t}${w||navigator.connection&&navigator.connection.saveData?`-m`:``}.webp`;function z(t){if(P.has(t)){let e=P.get(t);return P.delete(t),P.set(t,e),e.p}let r=new Promise((r,i)=>new s().load(t,t=>{t.colorSpace=e,t.generateMipmaps=!1,t.minFilter=n,t.magFilter=n,t.anisotropy=4,r(t)},void 0,i));for(P.set(t,{p:r});P.size>F;){let[e,t]=P.entries().next().value;P.delete(e),t.p.then(e=>{[A.uniforms.tA.value,A.uniforms.tB.value,A.uniforms.tP.value].includes(e)||e.dispose()}).catch(()=>{})}return r}async function B(){return T||(T=await fetch(`assets/panos/panos.json`).then(e=>e.json())),T}function V(){if(E)return;let n=document.createElement(`style`);n.textContent=g,document.head.appendChild(n),E=document.createElement(`div`),E.id=`pano`,E.setAttribute(`role`,`dialog`),E.setAttribute(`aria-modal`,`true`),E.setAttribute(`aria-hidden`,`true`),E.innerHTML=`<canvas></canvas><div class="pn-hots"></div>
       <div class="pn-top"><div><p class="pn-k"><span class="k"></span><i>AI</i></p><h3></h3><p class="pn-sub"></p></div>
         <div class="pn-acts"><button class="pn-btn pn-gyro" hidden></button><button class="pn-btn pn-3d"></button><button class="pn-btn pn-x" aria-label="">✕</button></div></div>
       <p class="pn-note"></p><p class="pn-load"></p><p class="pn-hint"></p>

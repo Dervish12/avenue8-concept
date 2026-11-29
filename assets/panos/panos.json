@@ -1,1 +1,209 @@
-{"units":{}}
+{
+ "note": "AI-visualised 360 concept views (generated, styled on the b.pdf renders; illustrative). Room names/areas come from src/data/units.json. u = image x 0..1 (increasing = clockwise), northU = image x facing true north (tower 1 model, default floor), u0 = start view.",
+ "states": [
+  "morning",
+  "day",
+  "sunset",
+  "night"
+ ],
+ "units": {
+  "A": {
+   "floor": 22,
+   "rooms": [
+    {
+     "id": "A-L1-living",
+     "file": "A-living",
+     "u0": 0.42,
+     "northU": 0.28,
+     "outlook": "N-NE-E: city, White City towers, sea far right",
+     "hot": [
+      {
+       "to": "A-L1-bedroom-2",
+       "u": 0.945,
+       "v": 0.55
+      }
+     ]
+    },
+    {
+     "id": "A-L1-bedroom-2",
+     "file": "A-bed",
+     "u0": 0.35,
+     "northU": 0.0,
+     "outlook": "N: city",
+     "hot": [
+      {
+       "to": "A-L1-living",
+       "u": 0.645,
+       "v": 0.53
+      }
+     ]
+    }
+   ]
+  },
+  "B": {
+   "floor": 22,
+   "rooms": [
+    {
+     "id": "B-L1-living",
+     "file": "B-living",
+     "u0": 0.55,
+     "northU": 0.72,
+     "outlook": "E: city, boulevard, sea to the right (SE)",
+     "hot": [
+      {
+       "to": "B-L1-bedroom",
+       "u": 0.49,
+       "v": 0.53
+      }
+     ]
+    },
+    {
+     "id": "B-L1-bedroom",
+     "file": "B-bed",
+     "u0": 0.45,
+     "northU": 0.814,
+     "outlook": "NE-E: city, sea glimpse to the right",
+     "hot": [
+      {
+       "to": "B-L1-living",
+       "u": 0.68,
+       "v": 0.55
+      }
+     ]
+    }
+   ]
+  },
+  "C": {
+   "floor": 22,
+   "rooms": [
+    {
+     "id": "C-L1-living",
+     "file": "C-living",
+     "u0": 0.6,
+     "northU": 0.35,
+     "outlook": "S-SE: Caspian bay, boulevard",
+     "hot": [
+      {
+       "to": "C-L1-bedroom-3",
+       "u": 0.31,
+       "v": 0.53
+      }
+     ]
+    },
+    {
+     "id": "C-L1-bedroom-3",
+     "file": "C-bed",
+     "u0": 0.5,
+     "northU": 0.385,
+     "outlook": "SE-SW: sea",
+     "hot": [
+      {
+       "to": "C-L1-living",
+       "u": 0.165,
+       "v": 0.53
+      }
+     ]
+    }
+   ]
+  },
+  "D": {
+   "floor": 22,
+   "rooms": [
+    {
+     "id": "D-L1-living",
+     "file": "D-living",
+     "u0": 0.45,
+     "northU": 0.548,
+     "outlook": "W-SW: Victory Park, Flame Towers, bay to the left",
+     "hot": [
+      {
+       "to": "D-L1-bedroom-1",
+       "u": 0.94,
+       "v": 0.53
+      }
+     ]
+    },
+    {
+     "id": "D-L1-bedroom-1",
+     "file": "D-bed",
+     "u0": 0.55,
+     "northU": 0.01,
+     "outlook": "W: Victory Park, Flame Towers",
+     "hot": [
+      {
+       "to": "D-L1-living",
+       "u": 0.42,
+       "v": 0.55
+      }
+     ]
+    }
+   ]
+  },
+  "E": {
+   "floor": 22,
+   "rooms": [
+    {
+     "id": "E-L1-living",
+     "file": "E-living",
+     "u0": 0.55,
+     "northU": 0.33,
+     "outlook": "NW-W: city",
+     "hot": [
+      {
+       "to": "E-L1-bedroom",
+       "u": 0.69,
+       "v": 0.55
+      }
+     ]
+    },
+    {
+     "id": "E-L1-bedroom",
+     "file": "E-bed",
+     "u0": 0.5,
+     "northU": 0.0,
+     "outlook": "W: city, Flame Towers",
+     "hot": [
+      {
+       "to": "E-L1-living",
+       "u": 0.3,
+       "v": 0.55
+      }
+     ]
+    }
+   ]
+  },
+  "F": {
+   "floor": 22,
+   "rooms": [
+    {
+     "id": "F-L1-living",
+     "file": "F-living",
+     "u0": 0.4,
+     "northU": 0.125,
+     "outlook": "N-NW-W: city",
+     "hot": [
+      {
+       "to": "F-L1-bedroom",
+       "u": 0.47,
+       "v": 0.52
+      }
+     ]
+    },
+    {
+     "id": "F-L1-bedroom",
+     "file": "F-bed",
+     "u0": 0.5,
+     "northU": 0.83,
+     "outlook": "N: city",
+     "hot": [
+      {
+       "to": "F-L1-living",
+       "u": 0.36,
+       "v": 0.55
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
