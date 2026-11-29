@@ -607,3 +607,4 @@ body.arr-riding .arr-disp, body.arr-pnl .arr-disp { display: flex; }
 .arr-legend { margin-top: 8px; font-size: 9.5px; line-height: 1.45; color: #d8c4a6; opacity: .9; }
 @media (max-width: 900px) { .arr-top { left: 10px; right: auto; max-width: 62vw; top: calc(10px + env(safe-area-inset-top)); padding: 7px 10px; } .arr-top h2 { font-size: 17px; } .arr-note { display: none; }
   .arr-panel { left: auto; right: 10px; width: 236px; bottom: calc(150px + env(safe-area-inset-bottom)); max-height: 48vh; } .arr-grid button { height: 38px; } }
+@media (max-width: 900px) { .arr-acts { top: auto; align-items: flex-end; } .arr-acts button { height: 40px; min-height: 40px; flex: 0 0 auto; } }
