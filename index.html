@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Avenue 8 — Əkiz Qüllələr, Bakı</title>
+<meta name="description" content="Avenue 8 — iconic twin towers opposite Baku Boulevard." />
+<link rel="icon" href="assets/logo.svg" />
+<link rel="preload" href="assets/fonts/Stardom-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="style.css" />
+  <script type="module" crossorigin src="./assets/index-Bm_9KUcc.js"></script>
+</head>
+<body class="is-loading">
+<div id="loader">
+  <div class="ld-top"><img src="assets/logo.svg" alt="Avenue 8" /></div>
+  <div class="ld-count"><span id="ldNum">0</span></div>
+  <div class="ld-line"><i id="ldBar"></i></div>
+  <p class="ld-cap">Baku · Twin Towers · Caspian</p>
+</div>
+<div id="curtain"><i></i><i></i></div>
+
+<canvas id="gl3d"></canvas>
+<canvas id="fx"></canvas>
+<div id="veil"></div>
+<div id="grain"></div>
+<div id="cursor"><i class="dot"></i><i class="ring"><span id="cursorLabel"></span></i></div>
+
+<header id="hdr">
+  <a class="logo" data-go="s-hero"><img src="assets/logo.svg" alt="Avenue 8" /></a>
+  <nav>
+    <a data-go="s-build" data-i18n="nav_tower"></a>
+    <a data-go="s-apartment" data-i18n="nav_apt"></a>
+    <a data-go="plans" data-i18n="nav_plans"></a>
+    <a data-go="amenities" data-i18n="nav_amen"></a>
+    <a data-go="location" data-i18n="nav_loc"></a>
+  </nav>
+  <div class="right">
+    <div class="lang"><button data-lang="az">AZ</button><span>/</span><button data-lang="en">EN</button></div>
+    <a class="cta" data-go="contact"><span data-i18n="book"></span></a>
+  </div>
+</header>
+
+<div id="hud">
+  <div class="hud-chap"><b id="chapNum">01</b><i></i><span id="chapName">Avenue 8</span></div>
+  <div class="hud-tod" id="hudTod">
+    <button data-t="0" data-i18n="day"></button><button data-t="0.5" data-i18n="sunset"></button><button data-t="1" data-i18n="night"></button>
+    <div class="tod-track"><input id="todRange" type="range" min="0" max="1000" value="0" /><i id="todFill"></i></div>
+  </div>
+  <div class="hud-scroll"><span data-i18n="v2_scroll"></span><i><b id="scrollFill"></b></i></div>
+</div>
+
+<div id="floorTag"><i class="ft-line"></i><div class="ft-box"><small data-i18n="v2_selected"></small><b id="ftNum">19</b><span data-i18n="v2_units"></span></div></div>
+
+<main id="story">
+  <section id="s-hero" class="chap" data-chap="01" data-name="Avenue 8">
+    <div class="pin">
+      <div class="t-hero">
+        <p class="kicker split-chars" data-i18n="v2_hero_kicker"></p>
+        <h1 class="mega"><span class="w">Avenue</span> <span class="w w8">8</span></h1>
+        <p class="tag split-lines serif-i" data-i18n="v2_hero_tag"></p>
+      </div>
+      <div class="t-center">
+        <p class="kicker" data-i18n="v2_center_k"></p>
+        <h2 class="big split-lines" data-i18n="v2_center_t"></h2>
+        <ul class="mini-places"><li><b>3</b><span data-i18n="p_zafarPark"></span></li><li><b>5</b><span data-i18n="p_portBaku"></span></li><li><b>7</b><span data-i18n="p_crescentMall"></span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-build" class="chap" data-chap="02" data-name="Design">
+    <div class="pin">
+      <div class="t-build">
+        <p class="kicker" data-i18n="v2_build_k"></p>
+        <h2 class="big split-lines" data-i18n="v2_build_t"></h2>
+        <p class="lede" data-i18n="v2_build_s"></p>
+      </div>
+      <div class="build-meter">
+        <div class="bm-num"><span id="bmNum">0</span><sup>%</sup></div>
+        <div class="bm-label" id="bmLabel" data-i18n="build_progress"></div>
+        <div class="bm-floors" id="bmFloors"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-explore" class="chap" data-chap="03" data-name="Residences">
+    <div class="pin">
+      <div class="t-pause">
+        <p class="kicker" data-i18n="v2_pause_k"></p>
+        <h2 class="huge split-lines" data-i18n="v2_pause_t"></h2>
+      </div>
+      <div class="explore-ui">
+        <div class="ex-left">
+          <p class="kicker" data-i18n="explore_kicker"></p>
+          <h2 class="mid" data-i18n="v2_pick"></h2>
+          <div class="ex-stats">
+            <div><b>239</b><span data-i18n="stats_apts"></span></div>
+            <div><b>10</b><span data-i18n="stats_duplex"></span></div>
+            <div><b>2</b><span data-i18n="stats_pent"></span></div>
+          </div>
+          <p class="fine" data-i18n="floor_note"></p>
+        </div>
+        <div class="ruler" id="ruler">
+          <div class="ru-num"><small data-i18n="floor"></small><b id="ruNum">19</b></div>
+          <div class="ru-track" id="ruTrack"></div>
+          <button class="enter" id="enterBtn"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" /></svg><span data-i18n="v2_enter"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-apartment" class="chap" data-chap="04" data-name="Interior">
+    <div class="pin">
+      <div class="t-apt">
+        <p class="kicker"><span data-i18n="v2_apt_k"></span> · <span id="aptWhere"></span></p>
+        <h2 class="big split-lines" data-i18n="v2_apt_t"></h2>
+        <p class="lede" data-i18n="v2_apt_s"></p>
+        <div class="unit-chips" id="aptChips"></div>
+      </div>
+      <div class="views" id="views"><div class="vw-num"><b id="vwNum">01</b><span>/ 03</span></div><div class="vw-bar"><i id="vwFill"></i></div></div>
+    </div>
+  </section>
+</main>
+
+<div id="solid">
+  <section id="plans" class="chap-solid">
+    <div class="pl-head">
+      <div><p class="kicker" data-i18n="plans_kicker"></p><h2 class="big split-lines" data-i18n="plans_title"></h2></div>
+      <div class="tabs"><button class="on" data-tab="typical" data-i18n="tab_typical"></button><button data-tab="premium" data-i18n="tab_premium"></button></div>
+    </div>
+    <div class="tab-body" data-body="typical">
+      <div class="bp-wrap">
+        <div class="bp" id="bp"><img src="assets/plans/typical-blueprint.webp" alt="" /><svg viewBox="0 0 100 100" preserveAspectRatio="none" id="bpSvg"></svg><div id="bpLabels"></div><div class="bp-scan"></div></div>
+        <div class="bp-legend" id="bpLegend"></div>
+      </div>
+    </div>
+    <div class="tab-body hidden" data-body="premium"><div class="premium" id="premium"></div></div>
+  </section>
+
+  <section id="amenities" class="chap-solid">
+    <div class="am-pin">
+      <div class="am-head"><p class="kicker" data-i18n="amen_kicker"></p><h2 class="big" data-i18n="amen_title"></h2><p class="lede" data-i18n="v2_amen_t"></p></div>
+      <div class="am-track" id="amTrack"></div>
+    </div>
+  </section>
+
+  <section id="location" class="chap-solid">
+    <div class="loc">
+      <div class="loc-text">
+        <p class="kicker" data-i18n="loc_kicker"></p>
+        <h2 class="big split-lines" data-i18n="loc_title"></h2>
+        <p class="lede" data-i18n="loc_text"></p>
+        <p class="addr" data-i18n="loc_addr"></p>
+        <ul class="places" id="places"></ul>
+      </div>
+      <div class="loc-map"><div class="lm-in"><img src="assets/img/location-map.webp" alt="" loading="lazy" /><span class="pin-dot" style="left:44.1%;top:40.6%"><i></i></span></div></div>
+    </div>
+  </section>
+
+  <section id="contact" class="chap-solid">
+    <div class="ct-bg"><img src="assets/img/towers-night.webp" alt="" loading="lazy" /></div>
+    <div class="ct-inner">
+      <div class="ct-left">
+        <p class="kicker" data-i18n="buy_kicker"></p>
+        <h2 class="huge split-lines" data-i18n="buy_title"></h2>
+        <p class="lede" data-i18n="buy_text"></p>
+        <div class="phones"><a href="tel:*8008">*8008</a><a href="tel:+994507780008">+994 50 778 00 08</a></div>
+      </div>
+      <form class="ct-form" id="visitForm">
+        <p class="kicker" data-i18n="contact_kicker"></p>
+        <h3 class="mid" data-i18n="contact_title"></h3>
+        <label><input required name="name" placeholder=" " /><span data-i18n="f_name"></span></label>
+        <label><input required name="phone" type="tel" placeholder=" " /><span data-i18n="f_phone"></span></label>
+        <label><input name="date" type="date" placeholder=" " class="has" /><span data-i18n="f_date"></span></label>
+        <label><select name="type" id="typeSel" class="has"></select><span data-i18n="f_type"></span></label>
+        <button class="btn" type="submit"><span data-i18n="f_send"></span></button>
+        <p class="fine" id="formNote" data-i18n="f_note"></p>
+      </form>
+    </div>
+    <footer><img src="assets/logo.svg" alt="" /><span>Avenue 8 · *8008 · +994 50 778 00 08</span><a href="https://avenue8.az/storage/presentations_block/files/wGRWq4af700LVvI0eIEYZhfezzQjPQmTIJMMJHgG.pdf" target="_blank" rel="noopener" data-i18n="brochure"></a><a href="https://avenue8.az/storage/presentations_block/files/POhjouhRi0MsNV1xFTt2ldcOLtOLeTVAEakjIKgv.pdf" target="_blank" rel="noopener" data-i18n="floorplans"></a><small data-i18n="rights"></small></footer>
+  </section>
+</div>
+
+<div id="unit" class="unit hidden" aria-modal="true" role="dialog">
+  <div class="u-left">
+    <button class="u-close" id="uClose"><i></i><i></i></button>
+    <p class="kicker" id="uKicker"></p>
+    <h2 class="big" id="uTitle"></h2>
+    <div class="u-total"><span data-i18n="total"></span><b id="uTotal"></b></div>
+    <table id="uRooms"></table>
+    <p class="fine" id="uNote"></p>
+    <div class="u-actions">
+      <a class="btn" id="uDownload" target="_blank" rel="noopener"><span data-i18n="download"></span></a>
+      <button class="link" id="uInterior"><span data-i18n="see_interior"></span> →</button>
+    </div>
+  </div>
+  <div class="u-right">
+    <div class="u-tabs"><button class="on" data-m="plan" data-i18n="plan2d"></button><button data-m="int" data-i18n="interior"></button></div>
+    <div class="u-img"><img id="uPlan" alt="" /><img id="uInt" alt="" class="hidden" /></div>
+  </div>
+</div>
+
+</body>
+</html>
