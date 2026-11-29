@@ -501,3 +501,6 @@ body.walk-on #grain { display: none; } /* clean plaster in the interiors: no fil
 /* 900-1240 px: the 5-item nav collided with the logo and the CTA wrapped onto two lines (seen in the e2e video at 960 px) */
 @media (min-width: 901px) and (max-width: 1240px) { #hdr { padding: 24px 28px; } #hdr nav { gap: 20px; } #hdr nav a, .lang button, .cta { letter-spacing: .16em; font-size: 10px; white-space: nowrap; } #hdr .right { gap: 18px; } }
 @media (min-width: 901px) and (max-width: 1060px) { #hdr nav a:nth-child(n+5) { display: none; } }
+
+#grain { display: none !important; } /* film grain removed everywhere: it read as noise over a hazy sky on phones */
+body[data-tod="day"] .t-hero::before, body[data-tod="day"] .t-pause::before { opacity: .55; } /* lighter text scrim by day: the navy veil flattened the daylight */
