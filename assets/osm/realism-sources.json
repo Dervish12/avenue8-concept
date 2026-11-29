@@ -1,0 +1,168 @@
+{
+ "note": "Per-item sources for the v5.1 realism pass. OSM tags near the plot carry no building:colour/material/height (checked via the OSM API on 2026-11-29), so colours were matched by eye to the listed openly licensed photos. Mapillary was not used (its API requires an access token).",
+ "items": [
+  {
+   "what": "height Port Baku Towers 2",
+   "from": 80.7,
+   "to": 167,
+   "source": "Port Baku North Tower 167 m / 37 fl. — https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Azerbaijan (CC BY-SA 4.0); which OSM footprint is North vs South is inferred from position (assumption)"
+  },
+  {
+   "what": "height Port Baku Towers 1",
+   "from": 51.0,
+   "to": 120,
+   "source": "Port Baku South Tower 120 m / 32 fl. — https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Azerbaijan (CC BY-SA 4.0) and skyscrapercenter.com/building/port-baku-business-center/13855; North/South mapping inferred from position (assumption)"
+  },
+  {
+   "what": "height Dəmirçi Plaza",
+   "from": 84.0,
+   "to": 107,
+   "source": "Demirci Plaza Tower 107 m — https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Azerbaijan (CC BY-SA 4.0)"
+  },
+  {
+   "what": "height Azure Business Center",
+   "from": 60.9,
+   "to": 102,
+   "source": "Azure Business Tower 102 m — https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Azerbaijan (CC BY-SA 4.0) (name match OSM \"Azure Business Center\" ↔ \"Azure Business Tower\" assumed)"
+  },
+  {
+   "what": "height Crescent City Tower 1",
+   "from": 210.0,
+   "to": 210,
+   "source": "Crescent City Office Building 210 m — https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Azerbaijan (CC BY-SA 4.0)"
+  },
+  {
+   "what": "height Crescent Hotel",
+   "from": 166.0,
+   "to": 166,
+   "source": "Crescent La Luna Hotel 166 m — https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Azerbaijan (CC BY-SA 4.0); ring form from Commons photo"
+  },
+  {
+   "what": "height Marriott Abşeron Otel",
+   "from": 84.0,
+   "to": 84,
+   "source": "JW Marriott Absheron 84 m / 21 fl. — https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Azerbaijan (CC BY-SA 4.0)"
+  },
+  {
+   "what": "facade Port Baku Towers 1: silver-grey curtain wall",
+   "source": {
+    "photo": "https://commons.wikimedia.org/wiki/File:8_November_Avenue_(Baku).jpg",
+    "author": "Zohrab Javad",
+    "licence": "CC BY-SA 4.0",
+    "date": "2025-04-11"
+   }
+  },
+  {
+   "what": "facade Port Baku Towers: silver-grey curtain wall",
+   "source": {
+    "photo": "https://commons.wikimedia.org/wiki/File:8_November_Avenue_(Baku).jpg",
+    "author": "Zohrab Javad",
+    "licence": "CC BY-SA 4.0",
+    "date": "2025-04-11"
+   }
+  },
+  {
+   "what": "facade Port Baku Towers 2: silver-grey curtain wall",
+   "source": {
+    "photo": "https://commons.wikimedia.org/wiki/File:8_November_Avenue_(Baku).jpg",
+    "author": "Zohrab Javad",
+    "licence": "CC BY-SA 4.0",
+    "date": "2025-04-11"
+   }
+  },
+  {
+   "what": "facade Crescent City Tower 1: blue curtain wall",
+   "source": {
+    "photo": "https://commons.wikimedia.org/wiki/File:Crescent_Development_Project_in_2024.jpg",
+    "author": "Nemoralis",
+    "licence": "CC BY-SA 4.0",
+    "date": "2024-03-13"
+   }
+  },
+  {
+   "what": "facade Crescent Mall: dark bronze-grey banded facade",
+   "source": {
+    "photo": "https://commons.wikimedia.org/wiki/File:Crescent_Mall.jpg",
+    "author": "Nemoralis",
+    "licence": "CC BY-SA 4.0",
+    "date": "2024-03-13"
+   }
+  },
+  {
+   "what": "facade Bakı Ağ Şəhər Ofis Binası: white banded curved glass office",
+   "source": {
+    "photo": "https://commons.wikimedia.org/wiki/File:Bak%C4%B1_A%C4%9F_%C5%9E%C9%99h%C9%99r_Ofis_Binas%C4%B1.jpg",
+    "author": "Nemoralis",
+    "licence": "CC BY-SA 4.0",
+    "date": "2024-09-30"
+   }
+  },
+  {
+   "what": "facade Port Baku Mall: glazed mall podium",
+   "source": {
+    "photo": "https://commons.wikimedia.org/wiki/File:Port_Baku_Mall_and_Residence.jpg",
+    "author": "Nemoralis",
+    "licence": "CC BY-SA 4.0",
+    "date": "2024-03-13"
+   }
+  },
+  {
+   "what": "facade Bakı Dəniz Vağzalı: glass terminal",
+   "source": {
+    "photo": "https://commons.wikimedia.org/wiki/File:Baku_zona_Port_Baku_-_panoramio.jpg",
+    "author": "Marco Monelli",
+    "licence": "CC BY-SA 3.0",
+    "date": "11 Decembe"
+   }
+  },
+  {
+   "what": "facade White City district: 16 mid-rise blocks → limestone + grey mansard roofs (district box is an assumption)",
+   "source": [
+    {
+     "photo": "https://commons.wikimedia.org/wiki/File:Baku_White_City_under_construction.jpg",
+     "author": "Presidential Press and Information Office",
+     "licence": "CC BY 4.0",
+     "date": "2018-12-23"
+    },
+    {
+     "photo": "https://commons.wikimedia.org/wiki/File:Bak%C4%B1_A%C4%9F_%C5%9E%C9%99h%C9%99r_Ofis_Binas%C4%B1.jpg",
+     "author": "Nemoralis",
+     "licence": "CC BY-SA 4.0",
+     "date": "2024-09-30"
+    }
+   ]
+  },
+  {
+   "what": "old-town limestone palette (low-rise ≤13 m) cross-checked against photos",
+   "source": [
+    {
+     "photo": "https://commons.wikimedia.org/wiki/File:Building_on_Neftchilar_Avenue_145_(3).jpg",
+     "author": "Interfase",
+     "licence": "CC BY-SA 4.0",
+     "date": "2016-02-19"
+    },
+    {
+     "photo": "https://commons.wikimedia.org/wiki/File:D%C9%99niz%C3%A7il%C9%99r_evi.jpg",
+     "author": "Nemoralis",
+     "licence": "CC BY-SA 4.0",
+     "date": "2024-03-13"
+    },
+    {
+     "photo": "https://commons.wikimedia.org/wiki/File:Yusif_Safarov_Street_in_Baku.jpg",
+     "author": "Interfase",
+     "licence": "CC BY-SA 4.0",
+     "date": "2013-06-24"
+    }
+   ]
+  },
+  {
+   "what": "Boulevard promenade colour (light stone paving, grass strip)",
+   "source": {
+    "photo": "https://commons.wikimedia.org/wiki/File:Baku_Boulevard_(2).jpg",
+    "author": "Hawaadli",
+    "licence": "CC BY-SA 4.0",
+    "date": "2018-09-23"
+   }
+  }
+ ]
+}
