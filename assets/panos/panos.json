@@ -204,6 +204,60 @@
      ]
     }
    ]
+  },
+  "DX1": {
+   "floor": 26,
+   "rooms": [
+    {
+     "id": "DX1-L1-living",
+     "file": "DX1-living",
+     "u0": 0.45,
+     "northU": 0.75,
+     "outlook": "N: city, hills (double height)",
+     "hot": [
+      {
+       "to": "DX1-L1-terrace",
+       "u": 0.02,
+       "v": 0.55
+      },
+      {
+       "to": "DX1-L2-bedroom-2",
+       "u": 0.2,
+       "v": 0.45,
+       "up": true
+      }
+     ]
+    },
+    {
+     "id": "DX1-L1-terrace",
+     "file": "DX1-terrace",
+     "u0": 0.6,
+     "northU": 0.495,
+     "outlook": "E-SE: city, boulevard, Caspian",
+     "hot": [
+      {
+       "to": "DX1-L1-living",
+       "u": 0.22,
+       "v": 0.58
+      }
+     ]
+    },
+    {
+     "id": "DX1-L2-bedroom-2",
+     "file": "DX1-bed",
+     "u0": 0.62,
+     "northU": 0.77,
+     "outlook": "N: city, hills",
+     "hot": [
+      {
+       "to": "DX1-L1-living",
+       "u": 0.17,
+       "v": 0.55,
+       "down": true
+      }
+     ]
+    }
+   ]
   }
  }
 }
