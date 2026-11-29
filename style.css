@@ -496,3 +496,5 @@ body.g3d .g-attr { display: flex; }
 body.wk-idle .wk-left:not(:hover):not(:focus-within), body.wk-idle .wk-right:not(:hover):not(:focus-within) { opacity: 0; }
 body.wk-idle .wk-foot { opacity: 0; }
 @media (min-width: 900px) { .wk-left, .wk-right { width: 214px; padding: 14px; } .wk-rooms button { padding: 7px 6px; font-size: 12.5px; } }
+
+body.walk-on #grain { display: none; } /* clean plaster in the interiors: no film grain over the 3D walk */
