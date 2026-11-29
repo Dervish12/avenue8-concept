@@ -21,8 +21,8 @@ Severity: **C** critical · **M** major · **m** minor. Status: ✅ fixed in v7 
 | 13 | b | No safe-area handling (notch / home bar) | M | ✅ `viewport-fit=cover` + `env(safe-area-inset-top)` on the header |
 | 14 | b | Horizontal overflow at 360/390 | none found | ✅ (0 px) |
 | 15 | b | Plan modal scroll on mobile (content reachable, close visible) | checked | ✅ |
-| 16 | b | 3D attribution line overlaps the scroll hint in explore (all viewports) | m | ⏳ |
-| 17 | b | Amenities carousel cards cut at the right edge on mobile (intended peek, but there is no swipe affordance) | m | ⏳ |
+| 16 | b | 3D attribution line overlaps the scroll hint in explore (all viewports) | m | ✅ v7.1: right-aligned 30vw on desktop; top-left under the logo on mobile (re-audit 390/360: no overlap) |
+| 17 | b | Amenities carousel cards cut at the right edge on mobile (intended peek, but there is no swipe affordance) | m | ✅ v7.1: animated cue "scroll down, cards move sideways" (mobile) |
 | 18 | c | Ceiling height: brochure "4-metre ceilings" | checked | ✅ 4.0 m floors 4–23, 4.5 m DX/PH (`ceilFor`) |
 | 19 | c | A walk start: wardrobe panel filling the left 20%, oversized pendant | M | ✅ (v6.7) |
 | 20 | c | Skirting, LED cove, door headers, sheer curtains, rugs/art present; kitchen/bath fixture fidelity vs the PDF renders is approximate (CC0 assets) | m | ◐ |
@@ -34,10 +34,21 @@ Severity: **C** critical · **M** major · **m** minor. Status: ✅ fixed in v7 
 | 26 | g | SEO: English-only description, no canonical / og / twitter / theme-color / apple-touch-icon | M | ✅ AZ description + full og/twitter set, canonical, theme-color, icons |
 | 27 | g | Film grain overlay on all modes (looked like noise in day mode) | M | ✅ removed (v6.4) |
 | 28 | g | Walk hint text over the time pill | m | ✅ moved up, fades after 7 s |
-| 29 | perf | DX2 first frame stall (~1–2 s on SwiftShader) | M | ⏳ (next chunk: merge static meshes, deferred shadows) |
-| 30 | b | Mobile portrait room transitions can end facing a wall | M | ⏳ (next chunk) |
+| 29 | perf | DX2 first frame stall (8–9 s on SwiftShader) | M | ✅ v7.1: interior lights are a fixed pool of 6 (unit/level changes no longer recompile every shader: 179 → 118 programs), and a warm-up render uploads all buffers behind the loader. First frames are now 32/43/78 ms (were 9295 ms). A smaller idle-time hitch from view precompute remains on software GL. |
+| 30 | b | Mobile portrait room transitions can end facing a wall | M | ✅ v7.1: view scoring uses the real horizontal FOV of the screen (portrait ≈ ±25° instead of ±45°) and needs ≥ 2.8 m clear in the centre on narrow screens |
 | 31 | a | PDF internal sum warnings (DX2 Δ0.14 m², PH Δ4.15 m²): source inconsistency in b.pdf, reported but not "fixed" | m | ◐ documented |
 
 **Summary:** 31 rows. 3 critical, all fixed (#3, #23, #24). 14 major: 12 fixed, 2 open (#29 DX2 first-frame stall, #30 portrait walls; next chunk). 8 minor: 4 fixed, 2 partial (#20, #31), 2 open (#16, #17). 6 are checks with nothing to fix (#1, #2, #14, #15, #18, #22).
 
 Screenshots: `screenshots-v6/pe1-court-day.png`, `pe2-court-night.png`, `pf2-court-sunset.png`, `pe3-location.png` (frosted header), `audit-v7/{d1280,m390,m360,m844l}/*.png`.
+
+## v7.1 / v8 additions (29 Nov 2026, review of pf2/pe2)
+| # | Area | Finding | Sev | Status |
+|---|---|---|---|---|
+| 32 | f | Courtyard trees were faceted, near-black low-poly blobs | M | ✅ instanced trees: smooth lumpy crowns (vertex-colour AO) + alpha leaf cards (procedural CC0 leaf texture), thin trunks, varied greens, 2 crown variants |
+| 33 | f | Courtyard ground read as a dark void | M | ✅ textured lawn (mowing stripes), stone paving border + plazas under every amenity, white coping on the podium edge, raised planters with shrubs |
+| 34 | d | Sunset and night exteriors too dark/murky | M | ✅ golden hour: sun ≥ 7° for lighting, hemi 0.42 warm, exposure 0.56. Night: moonlight key 0.55, sky/city glow fill 0.34, lighter night sky. Path light pools, bollards, pool glow. |
+| 35 | b | In courtyard mode the floor picker, stats and ladder covered the view | M | ✅ hidden; a courtyard panel lists the amenities, with a back button |
+| 36 | b | AZ/EN switch and BAXIŞA YAZIL collided with the tower switch at the top right (short desktop) | M | ✅ ruler moved below the header; ladder height clamps to the viewport |
+| 37 | b | Mobile re-audit 390/360 after the CSS changes | check | ✅ 0 console errors, 0 overflow. Time pill and chips are no longer flagged. The only overlap (attribution × floor tag) is fixed. Remaining flags: 9.5–10.5 px uppercase kickers (design choice) and range inputs 28 px tall (thumbs are larger). |
+| 38 | e/f | Arrival journey (t18u) | feature | ◐ v8.0: street entrance → lobby → lift (panel, ride) → corridor doors → unit walk → back; courtyard eye-level walk |

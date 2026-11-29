@@ -590,3 +590,20 @@ body.arr-riding .arr-disp, body.arr-pnl .arr-disp { display: flex; }
   .arr-acts { left: 12px; right: 12px; top: auto; bottom: calc(96px + env(safe-area-inset-bottom)); max-width: none; justify-content: center; } .arr-acts button { padding: 0 14px; font-size: 10.5px; }
   .arr-panel { left: 12px; right: 12px; width: auto; top: auto; bottom: calc(150px + env(safe-area-inset-bottom)); transform: translateY(20px); max-height: 54vh; } .arr-panel.on { transform: none; } .arr-grid { grid-template-columns: repeat(5, 1fr); }
   .arr-hint { bottom: calc(160px + env(safe-area-inset-bottom)); font-size: 10px; } .arr-disp { top: auto; bottom: calc(210px + env(safe-area-inset-bottom)); } }
+.arr-grid, .arr-panel .arr-grid { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); }
+.arr-grid button { aspect-ratio: auto; height: 60px; border-radius: 14px; }
+@media (max-width: 900px) { .arr-grid button { height: 54px; } .arr-panel { max-height: 46vh; } }
+/* v8.1: compact arrival HUD + lift panel */
+.arr-top { left: 20px; top: 18px; max-width: 300px; padding: 9px 14px; }
+.arr-top .kicker { font-size: 9.5px; margin: 0; } .arr-top h2 { font-size: 20px; margin: 3px 0 4px; } .arr-note { font-size: 10.5px; line-height: 1.4; max-height: 3em; overflow: hidden; transition: opacity .6s; }
+.arr-acts { top: 18px; right: 20px; } .arr-acts button { min-height: 40px; padding: 0 14px; font-size: 10.5px; }
+.arr-panel { width: 252px; padding: 12px; background: #15110e; border-color: rgba(214,178,132,.75); max-height: 70vh; }
+.arr-ph { margin-bottom: 8px; color: #f0d2a4; } .arr-tw { gap: 6px; margin-bottom: 8px; } .arr-tw button { min-height: 34px; font-size: 10px; }
+.arr-grid, .arr-panel .arr-grid { grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.arr-grid button { height: 40px; border-radius: 8px; background: #2b221b; border: 1px solid #b48d62; color: #fff3df; }
+.arr-grid button b { font-size: 15px; } .arr-grid button small { display: none; }
+.arr-grid button:hover:not(:disabled), .arr-grid button.cur { background: #f0c98e; color: #1a120b; border-color: #f0c98e; }
+.arr-grid button:disabled { opacity: .5; background: #1b1714; color: #8d7d6c; border-color: #4a3d31; text-decoration: line-through; }
+.arr-legend { margin-top: 8px; font-size: 9.5px; line-height: 1.45; color: #d8c4a6; opacity: .9; }
+@media (max-width: 900px) { .arr-top { left: 10px; right: auto; max-width: 62vw; top: calc(10px + env(safe-area-inset-top)); padding: 7px 10px; } .arr-top h2 { font-size: 17px; } .arr-note { display: none; }
+  .arr-panel { left: auto; right: 10px; width: 236px; bottom: calc(150px + env(safe-area-inset-bottom)); max-height: 48vh; } .arr-grid button { height: 38px; } }
