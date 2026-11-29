@@ -452,3 +452,25 @@ body[data-tod="sunset"] .ct-bg::after { background: linear-gradient(180deg, rgba
 .apt-note { font-size: 11.5px; opacity: .7; max-width: 420px; margin: 14px 0 12px; }
 .apt-walk { pointer-events: auto; margin-top: 4px; }
 .t-apt { pointer-events: auto; }
+/* v5: larger, clearer floor buttons */
+.ev { height: 22px; gap: 8px; padding: 0 8px; margin-bottom: 2px; border-radius: 4px; }
+.ev b { font-size: 11px; width: 20px; opacity: .7; }
+.ev span { height: 12px; gap: 3px; } .ev span i { border-radius: 2px; }
+#selElev .ev { min-height: 22px; }
+.ev:focus-visible { outline: 2px solid var(--s-acc); outline-offset: 1px; }
+@media (max-width: 900px) { .ev { height: 26px; } .ev b { font-size: 12px; } }
+/* v5: walk loader */
+.wk-load { position: fixed; inset: 0; z-index: 140; display: grid; place-items: center; background: radial-gradient(80% 70% at 50% 50%, rgba(14,24,50,.92), rgba(8,14,36,.98)); color: #f3ece4; opacity: 0; visibility: hidden; transition: opacity .6s var(--e), visibility 0s .6s; }
+.wk-load.on { opacity: 1; visibility: visible; transition: opacity .5s var(--e); }
+.wk-load .in { width: min(420px, 82vw); text-align: center; }
+.wk-load small { font-size: 10px; letter-spacing: .3em; text-transform: uppercase; opacity: .7; }
+.wk-load h4 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3vw, 40px); margin: 10px 0 18px; }
+.wk-load svg { width: 160px; height: 110px; display: block; margin: 0 auto 18px; }
+.wk-load svg path { fill: none; stroke: #d0b29f; stroke-width: 1.2; stroke-dasharray: 900; stroke-dashoffset: 900; animation: wkdraw 2.4s var(--e) infinite; }
+@keyframes wkdraw { 60% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.wk-load .bar { height: 1px; background: rgba(255,255,255,.15); position: relative; overflow: hidden; } .wk-load .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #d0b29f; transition: width .5s var(--e); }
+.wk-load p { font-size: 12px; opacity: .75; margin-top: 12px; min-height: 1.3em; }
+/* v5: assumptions panel */
+.wk-info { position: absolute; right: 36px; bottom: 96px; width: min(380px, 80vw); padding: 16px 18px; border-radius: 14px; background: rgba(11,19,40,.78); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); font-size: 12px; line-height: 1.5; display: none; }
+.wk-info.on { display: block; } .wk-info h5 { font-size: 10px; letter-spacing: .26em; text-transform: uppercase; opacity: .7; margin: 0 0 8px; font-weight: 400; } .wk-info li { margin: 0 0 6px; opacity: .9; } .wk-info ul { padding-left: 16px; margin: 0; }
+@media (max-width: 900px) { .wk-info { right: 12px; left: 12px; width: auto; bottom: 150px; } }
