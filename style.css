@@ -608,3 +608,7 @@ body.arr-riding .arr-disp, body.arr-pnl .arr-disp { display: flex; }
 @media (max-width: 900px) { .arr-top { left: 10px; right: auto; max-width: 62vw; top: calc(10px + env(safe-area-inset-top)); padding: 7px 10px; } .arr-top h2 { font-size: 17px; } .arr-note { display: none; }
   .arr-panel { left: auto; right: 10px; width: 236px; bottom: calc(150px + env(safe-area-inset-bottom)); max-height: 48vh; } .arr-grid button { height: 38px; } }
 @media (max-width: 900px) { .arr-acts { top: auto; align-items: flex-end; } .arr-acts button { height: 40px; min-height: 40px; flex: 0 0 auto; } }
+/* v9 realist panorama entry (src/pano.js) */
+.wk-real { background: rgba(216,185,138,.22); border-color: rgba(216,185,138,.7); }
+.wk-real .ai-tag, #uReal .ai-tag { font-style: normal; font-size: .82em; border: 1px solid currentColor; border-radius: 99px; padding: 1px 5px; margin-left: 4px; opacity: .8; }
+.wk-real[hidden] { display: none; }
