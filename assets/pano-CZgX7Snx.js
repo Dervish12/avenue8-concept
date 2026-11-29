@@ -48,6 +48,10 @@ import{Bt as e,Ht as t,Q as n,Ut as r,Xt as i,cn as a,dt as o,en as s,r as c,st 
  #pano .pn-btn{padding:0 12px;font-size:12px}
  #pano .pn-bot{grid-template-columns:1fr auto;grid-template-areas:'tod tod' 'rooms right';padding:24px 14px calc(12px + env(safe-area-inset-bottom));gap:10px}
  #pano .pn-tod{grid-area:tod;width:100%}
+ #pano .pn-rooms{grid-area:rooms;max-width:none;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 85%,#0000)}
+ #pano .pn-rooms::-webkit-scrollbar{display:none}
+ #pano .pn-rooms button{flex:0 0 auto}
+ #pano .pn-right{grid-area:right}
  #pano .pn-rooms{grid-area:rooms;max-width:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
  #pano .pn-rooms button{flex:none}
  #pano .pn-right{grid-area:right}

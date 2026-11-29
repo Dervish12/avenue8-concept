@@ -312,6 +312,77 @@
      ]
     }
    ]
+  },
+  "PH": {
+   "floor": 30,
+   "rooms": [
+    {
+     "id": "PH-L1-living",
+     "file": "PH-living",
+     "u0": 0.27,
+     "northU": 0.176,
+     "outlook": "W-SW-S: Flame Towers, sea",
+     "hot": [
+      {
+       "to": "PH-L1-kitchen",
+       "u": 0.6,
+       "v": 0.53
+      },
+      {
+       "to": "PH-L1-terrace",
+       "u": 0.29,
+       "v": 0.53
+      },
+      {
+       "to": "PH-L1-bedroom-3",
+       "u": 0.36,
+       "v": 0.53
+      }
+     ]
+    },
+    {
+     "id": "PH-L1-kitchen",
+     "file": "PH-kitchen",
+     "u0": 0.35,
+     "northU": 0.206,
+     "outlook": "W: Flame Towers, sea glimpse",
+     "hot": [
+      {
+       "to": "PH-L1-living",
+       "u": 0.47,
+       "v": 0.55
+      }
+     ]
+    },
+    {
+     "id": "PH-L1-bedroom-3",
+     "file": "PH-bed",
+     "u0": 0.55,
+     "northU": 0.572,
+     "outlook": "N-NE-E: city, boulevard, sea",
+     "hot": [
+      {
+       "to": "PH-L1-living",
+       "u": 0.03,
+       "v": 0.55
+      }
+     ]
+    },
+    {
+     "id": "PH-L1-terrace",
+     "file": "PH-terrace",
+     "u0": 0.62,
+     "northU": 0.55,
+     "outlook": "E-NE-SE: city, Caspian, private pool",
+     "hot": [
+      {
+       "to": "PH-L1-living",
+       "u": 0.3,
+       "v": 0.58
+      }
+     ]
+    }
+   ]
   }
  }
 }
