@@ -18,10 +18,10 @@
 <link rel="preload" href="assets/fonts/Stardom-Regular.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="style.css" />
   <script src="config.js"></script>
-  <script type="module" crossorigin src="./assets/index-Gx042HoW.js"></script>
+  <script type="module" crossorigin src="./assets/index-BjjG8_2g.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/motion-CiosYxfE.js">
   <link rel="modulepreload" crossorigin href="./assets/three-D9T_KygV.js">
-  <link rel="modulepreload" crossorigin href="./assets/three-addons-Bc21YXSF.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-addons-teVYoVQn.js">
 </head>
 <body class="is-loading">
 <div id="loader">
@@ -135,6 +135,16 @@
           <p class="fine" data-i18n="floor_note"></p>
           <button class="ghost court-btn" id="courtBtn" aria-pressed="false" data-i18n="court_btn"></button>
         </div>
+        <div class="court-panel" id="courtPanel" aria-hidden="true">
+          <p class="kicker" data-i18n="court_k"></p>
+          <h2 class="mid" data-i18n="court_t"></h2>
+          <ul class="court-list">
+            <li><b>01</b><span data-i18n="court_1"></span></li><li><b>02</b><span data-i18n="court_2"></span></li><li><b>03</b><span data-i18n="court_3"></span></li>
+            <li><b>04</b><span data-i18n="court_4"></span></li><li><b>05</b><span data-i18n="court_5"></span></li><li><b>06</b><span data-i18n="court_6"></span></li>
+          </ul>
+          <p class="fine" data-i18n="court_note"></p>
+          <button class="ghost court-btn on" id="courtBack" data-i18n="court_back"></button>
+        </div>
         <div class="ruler" id="ruler">
           <div class="seg seg-sm" id="exTower"></div>
           <div class="ru-num"><small data-i18n="floor"></small><b id="ruNum">19</b><span id="ruType"></span></div>
@@ -187,6 +197,7 @@
   <section id="amenities" class="chap-solid">
     <div class="am-pin">
       <div class="am-head"><p class="kicker" data-i18n="amen_kicker"></p><h2 class="big" data-i18n="amen_title"></h2><p class="lede" data-i18n="v2_amen_t"></p></div>
+      <p class="am-cue" aria-hidden="true"><span data-i18n="amen_swipe"></span><i></i></p>
       <div class="am-track" id="amTrack"></div>
     </div>
   </section>
