@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/logo.svg" />
 <link rel="preload" href="assets/fonts/Stardom-Regular.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="style.css" />
-  <script type="module" crossorigin src="./assets/index-Bm_9KUcc.js"></script>
+  <script type="module" crossorigin src="./assets/index-0GuDWu5y.js"></script>
 </head>
 <body class="is-loading">
 <div id="loader">
@@ -49,7 +49,8 @@
   <div class="hud-scroll"><span data-i18n="v2_scroll"></span><i><b id="scrollFill"></b></i></div>
 </div>
 
-<div id="floorTag"><i class="ft-line"></i><div class="ft-box"><small data-i18n="v2_selected"></small><b id="ftNum">19</b><span data-i18n="v2_units"></span></div></div>
+<div id="labels3d"></div>
+<div id="floorTag"><i class="ft-line"></i><div class="ft-box"><small data-i18n="v2_selected"></small><b id="ftNum">19</b><span id="ftUnits"></span></div></div>
 
 <main id="story">
   <section id="s-hero" class="chap" data-chap="01" data-name="Avenue 8">
@@ -100,7 +101,8 @@
           <p class="fine" data-i18n="floor_note"></p>
         </div>
         <div class="ruler" id="ruler">
-          <div class="ru-num"><small data-i18n="floor"></small><b id="ruNum">19</b></div>
+          <div class="seg seg-sm" id="exTower"></div>
+          <div class="ru-num"><small data-i18n="floor"></small><b id="ruNum">19</b><span id="ruType"></span></div>
           <div class="ru-track" id="ruTrack"></div>
           <button class="enter" id="enterBtn"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" /></svg><span data-i18n="v2_enter"></span></button>
         </div>
@@ -122,18 +124,27 @@
 </main>
 
 <div id="solid">
-  <section id="plans" class="chap-solid">
-    <div class="pl-head">
-      <div><p class="kicker" data-i18n="plans_kicker"></p><h2 class="big split-lines" data-i18n="plans_title"></h2></div>
-      <div class="tabs"><button class="on" data-tab="typical" data-i18n="tab_typical"></button><button data-tab="premium" data-i18n="tab_premium"></button></div>
+  <section id="plans" class="chap-solid sel">
+    <div class="sel-head">
+      <div><p class="kicker" data-i18n="sel_kicker"></p><h2 class="big split-lines" data-i18n="sel_title"></h2></div>
+      <p class="sel-badge"><i>!</i><span data-i18n="sel_badge"></span></p>
     </div>
-    <div class="tab-body" data-body="typical">
-      <div class="bp-wrap">
-        <div class="bp" id="bp"><img src="assets/plans/typical-blueprint.webp" alt="" /><svg viewBox="0 0 100 100" preserveAspectRatio="none" id="bpSvg"></svg><div id="bpLabels"></div><div class="bp-scan"></div></div>
-        <div class="bp-legend" id="bpLegend"></div>
+    <div class="sel-grid">
+      <aside class="sel-left">
+        <div class="sel-block"><h4><b>01</b><span data-i18n="tower"></span></h4><div class="seg" id="selTower"></div><p class="fine" data-i18n="tower_note"></p></div>
+        <div class="sel-block"><h4><b>02</b><span data-i18n="f_rooms"></span></h4><div class="chips" id="selRooms"></div></div>
+        <div class="sel-block"><h4><b>03</b><span data-i18n="f_area"></span><em id="selAreaOut"></em></h4>
+          <div class="dual" id="selArea"><i class="dual-fill" id="selAreaFill"></i><input type="range" id="selMin" min="70" max="600" step="1" value="70" /><input type="range" id="selMax" min="70" max="600" step="1" value="600" /></div></div>
+        <p class="fine sel-msg" id="selMsg"></p>
+      </aside>
+      <div class="sel-elev"><h4><b>04</b><span data-i18n="elev_title"></span><em data-i18n="elev_hint"></em></h4><div class="elev" id="selElev"></div><p class="fine" data-i18n="stack_note"></p></div>
+      <div class="sel-center">
+        <div class="sel-floorhead"><div><small data-i18n="floor"></small><b id="selFloorNum">12</b></div><div><span id="selFloorType"></span><a id="selPdf" target="_blank" rel="noopener"></a></div></div>
+        <div class="bp" id="selPlan"><div class="bp-img" id="selPlanImg"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none" id="selSvg"></svg><div id="selLabels"></div></div>
+        <p class="fine" id="selPlanNote"></p>
       </div>
+      <div class="sel-right"><h4 id="selCount"></h4><div id="selCards"></div></div>
     </div>
-    <div class="tab-body hidden" data-body="premium"><div class="premium" id="premium"></div></div>
   </section>
 
   <section id="amenities" class="chap-solid">
@@ -152,12 +163,12 @@
         <p class="addr" data-i18n="loc_addr"></p>
         <ul class="places" id="places"></ul>
       </div>
-      <div class="loc-map"><div class="lm-in"><img src="assets/img/location-map.webp" alt="" loading="lazy" /><span class="pin-dot" style="left:44.1%;top:40.6%"><i></i></span></div></div>
+      <div class="loc-map"><div class="lm-in"><canvas id="osmMap"></canvas><small class="osm-attr" data-i18n="osm_attr"></small></div></div>
     </div>
   </section>
 
   <section id="contact" class="chap-solid">
-    <div class="ct-bg"><img src="assets/img/towers-night.webp" alt="" loading="lazy" /></div>
+    <div class="ct-bg"><img class="tod-day" src="assets/img/towers-wide.webp" alt="" loading="lazy" /><img class="tod-sunset" src="assets/img/exterior-dusk.webp" alt="" loading="lazy" /><img class="tod-night" src="assets/img/towers-night.webp" alt="" loading="lazy" /></div>
     <div class="ct-inner">
       <div class="ct-left">
         <p class="kicker" data-i18n="buy_kicker"></p>
@@ -186,16 +197,21 @@
     <p class="kicker" id="uKicker"></p>
     <h2 class="big" id="uTitle"></h2>
     <div class="u-total"><span data-i18n="total"></span><b id="uTotal"></b></div>
-    <table id="uRooms"></table>
-    <p class="fine" id="uNote"></p>
+    <div id="uRooms"></div>
+    <p class="fine u-note" id="uNote"></p>
+    <div class="u-where"><small data-i18n="where_type"></small><div id="uWhere"></div></div>
     <div class="u-actions">
       <a class="btn" id="uDownload" target="_blank" rel="noopener"><span data-i18n="download"></span></a>
+      <button class="link" id="u3d"><span data-i18n="show3d"></span> →</button>
       <button class="link" id="uInterior"><span data-i18n="see_interior"></span> →</button>
     </div>
   </div>
   <div class="u-right">
-    <div class="u-tabs"><button class="on" data-m="plan" data-i18n="plan2d"></button><button data-m="int" data-i18n="interior"></button></div>
-    <div class="u-img"><img id="uPlan" alt="" /><img id="uInt" alt="" class="hidden" /></div>
+    <div class="u-tabs"><button class="on" data-m="floor" data-i18n="floor_plan"></button><button data-m="plan" data-i18n="unit_plan"></button><button data-m="int" data-i18n="interior"></button></div>
+    <div class="u-img">
+      <div class="u-floor" id="uFloor"><div class="bp"><div class="bp-img" id="uFloorImg"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none" id="uFloorSvg"></svg></div></div>
+      <img id="uPlan" alt="" class="hidden" /><img id="uInt" alt="" class="hidden" /><p class="u-empty hidden" id="uEmpty"></p>
+    </div>
   </div>
 </div>
 
