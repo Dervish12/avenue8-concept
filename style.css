@@ -498,3 +498,6 @@ body.wk-idle .wk-foot { opacity: 0; }
 @media (min-width: 900px) { .wk-left, .wk-right { width: 214px; padding: 14px; } .wk-rooms button { padding: 7px 6px; font-size: 12.5px; } }
 
 body.walk-on #grain { display: none; } /* clean plaster in the interiors: no film grain over the 3D walk */
+/* 900-1240 px: the 5-item nav collided with the logo and the CTA wrapped onto two lines (seen in the e2e video at 960 px) */
+@media (min-width: 901px) and (max-width: 1240px) { #hdr { padding: 24px 28px; } #hdr nav { gap: 20px; } #hdr nav a, .lang button, .cta { letter-spacing: .16em; font-size: 10px; white-space: nowrap; } #hdr .right { gap: 18px; } }
+@media (min-width: 901px) and (max-width: 1060px) { #hdr nav a:nth-child(n+5) { display: none; } }
