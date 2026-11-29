@@ -508,3 +508,31 @@ body[data-tod="day"] .t-hero::before, body[data-tod="day"] .t-pause::before { op
 .wk-foot { bottom: 136px; } .wk-foot .wk-note { display: none; }
 body.walk-on .wk-foot { animation: wkHintOut 1s 7s forwards; } @keyframes wkHintOut { to { opacity: 0; } }
 @media (max-width: 900px) { .wk-foot { bottom: 150px; } }
+
+/* v7 a11y: header targets >= 40 px tall without moving the layout; slightly larger caps */
+#hdr nav a, .lang button, .cta { padding: 12px 0; margin: -12px 0; font-size: 11px; }
+.lang button { padding: 12px 6px; margin: -12px -6px; }
+/* v7 audit fixes ------------------------------------------------------------------------------- */
+/* header over light sections: page titles ran under the logo/nav (location, contact, plans) -> frosted bar */
+#hdr { transition: background .5s var(--e), padding .5s var(--e); }
+body.hdr-ink #hdr { background: rgba(243,236,228,.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(11,19,40,.06); }
+@media (max-width: 900px) {
+  body.hdr-ink #hdr { padding: 12px 20px; }
+  body:not(.hdr-ink):not(.walk-on) #hdr { background: linear-gradient(180deg, rgba(8,14,36,.55), rgba(8,14,36,0)); }
+  /* touch targets: time-of-day pill, unit chips, floor rows */
+  .hud-tod > button { min-height: 40px; font-size: 11.5px; }
+  #aptChips button { min-width: 40px; min-height: 40px; }
+  .ev { min-height: 34px; }
+  .lang button { padding: 14px 8px; margin: -14px -8px; }
+}
+/* phones in landscape: stacked overlays collided (floor tag over the apartment copy, header over contact copy) */
+@media (max-height: 500px) and (orientation: landscape) {
+  #hdr { padding: 10px 20px; } #floorTag { display: none; }
+  .t-apt, .t-build { bottom: 84px; max-width: 52vw; } .t-apt p, .t-build p { display: none; }
+  .build-meter { top: 64px; bottom: auto; } .bm-num { font-size: 56px; }
+}
+/* notch / home-indicator safe areas */
+@supports (padding: env(safe-area-inset-top)) { @media (max-width: 900px) { #hdr { padding-top: calc(18px + env(safe-area-inset-top)); } } }
+.court-btn { margin-top: 18px; padding: 12px 18px; min-height: 44px; border: 1px solid rgba(243,236,228,.45); border-radius: 999px; background: rgba(11,19,40,.35); color: inherit; font: 500 10.5px/1 var(--sans, inherit); letter-spacing: .22em; text-transform: uppercase; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.court-btn:hover, .court-btn[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #0b1328; }
+body.court-on #ruler, body.court-on #floorTag { opacity: .25; pointer-events: none; }
