@@ -504,3 +504,7 @@ body.walk-on #grain { display: none; } /* clean plaster in the interiors: no fil
 
 #grain { display: none !important; } /* film grain removed everywhere: it read as noise over a hazy sky on phones */
 body[data-tod="day"] .t-hero::before, body[data-tod="day"] .t-pause::before { opacity: .55; } /* lighter text scrim by day: the navy veil flattened the daylight */
+/* v6.7: the walk hint sat on top of the time-of-day pill; the long method note lives in the (i) panel */
+.wk-foot { bottom: 136px; } .wk-foot .wk-note { display: none; }
+body.walk-on .wk-foot { animation: wkHintOut 1s 7s forwards; } @keyframes wkHintOut { to { opacity: 0; } }
+@media (max-width: 900px) { .wk-foot { bottom: 150px; } }
