@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/logo.svg" />
 <link rel="preload" href="assets/fonts/Stardom-Regular.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="style.css" />
-  <script type="module" crossorigin src="./assets/index-0GuDWu5y.js"></script>
+  <script type="module" crossorigin src="./assets/index-CyXGSA6C.js"></script>
 </head>
 <body class="is-loading">
 <div id="loader">
@@ -50,6 +50,22 @@
 </div>
 
 <div id="labels3d"></div>
+<small id="attr3d" class="attr3d" data-i18n="src_attr"></small>
+<div id="walk" class="walk" aria-hidden="true">
+  <div class="wk-top">
+    <div class="wk-title"><small id="wkKicker"></small><h3 id="wkTitle"></h3><p id="wkRoom"></p></div>
+    <div class="wk-actions"><button id="wkMode" class="wk-btn"></button><button id="wkExit" class="wk-btn wk-exit"><span data-i18n="wk_exit"></span> ✕</button></div>
+  </div>
+  <div id="wkLabels" class="wk-labels"></div>
+  <aside class="wk-left"><p class="wk-cap" data-i18n="wk_rooms"></p><div id="wkLevels" class="wk-levels"></div><ul id="wkRooms" class="wk-rooms"></ul></aside>
+  <aside class="wk-right">
+    <div class="wk-compass"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><g id="wkNeedle" class="nd"><path d="M50 10 L56 50 L50 44 L44 50Z"/><text x="50" y="27" text-anchor="middle">N</text></g></svg><b id="wkBearing"></b></div>
+    <p id="wkHeight" class="wk-h"></p>
+    <p class="wk-cap" data-i18n="wk_views"></p><div id="wkViews" class="wk-views"></div>
+    <div id="wkSee" class="wk-see"></div>
+  </aside>
+  <div class="wk-foot"><p class="wk-help" data-i18n="wk_help"></p><p class="wk-note" data-i18n="wk_note"></p></div>
+</div>
 <div id="floorTag"><i class="ft-line"></i><div class="ft-box"><small data-i18n="v2_selected"></small><b id="ftNum">19</b><span id="ftUnits"></span></div></div>
 
 <main id="story">
@@ -117,6 +133,8 @@
         <h2 class="big split-lines" data-i18n="v2_apt_t"></h2>
         <p class="lede" data-i18n="v2_apt_s"></p>
         <div class="unit-chips" id="aptChips"></div>
+        <p class="apt-note" data-i18n="apt_note"></p>
+        <button class="wk-btn wk-exit apt-walk" id="aptWalk"><span data-i18n="wk_enter"></span> →</button>
       </div>
       <div class="views" id="views"><div class="vw-num"><b id="vwNum">01</b><span>/ 03</span></div><div class="vw-bar"><i id="vwFill"></i></div></div>
     </div>
@@ -203,6 +221,7 @@
     <div class="u-actions">
       <a class="btn" id="uDownload" target="_blank" rel="noopener"><span data-i18n="download"></span></a>
       <button class="link" id="u3d"><span data-i18n="show3d"></span> →</button>
+      <button class="link strong" id="uWalk"><span data-i18n="wk_enter"></span> →</button>
       <button class="link" id="uInterior"><span data-i18n="see_interior"></span> →</button>
     </div>
   </div>
