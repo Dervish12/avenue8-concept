@@ -9,10 +9,10 @@
 <link rel="preload" href="assets/fonts/Stardom-Regular.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="style.css" />
   <script src="config.js"></script>
-  <script type="module" crossorigin src="./assets/index-N5R4HoQ3.js"></script>
+  <script type="module" crossorigin src="./assets/index-DccpcQUB.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/motion-CiosYxfE.js">
-  <link rel="modulepreload" crossorigin href="./assets/three-DwYwTmEH.js">
-  <link rel="modulepreload" crossorigin href="./assets/three-addons-BAFrf9SI.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-D5AS3j5c.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-addons-Ccb7bH53.js">
 </head>
 <body class="is-loading">
 <div id="loader">
@@ -48,7 +48,7 @@
   <div class="hud-chap"><b id="chapNum">01</b><i></i><span id="chapName">Avenue 8</span></div>
   <div class="hud-tod" id="hudTod">
     <button data-t="0" data-i18n="day"></button><button data-t="0.5" data-i18n="sunset"></button><button data-t="1" data-i18n="night"></button>
-    <div class="tod-track"><input id="todRange" type="range" min="0" max="1000" value="0" /><i id="todFill"></i></div>
+    <div class="tod-track"><input id="todRange" type="range" min="300" max="1439" step="1" value="780" data-i18n-aria="tod_slider" /><i id="todFill"></i><b id="todClock">13:00</b></div>
   </div>
   <div class="hud-scroll"><span data-i18n="v2_scroll"></span><i><b id="scrollFill"></b></i></div>
 </div>
@@ -62,7 +62,7 @@
 <div id="walk" class="walk" aria-hidden="true">
   <div class="wk-top">
     <div class="wk-title"><small id="wkKicker"></small><h3 id="wkTitle"></h3><p id="wkRoom"></p></div>
-    <div class="wk-actions"><button id="wkInfoBtn" class="wk-btn" aria-expanded="false">i</button><button id="wkMode" class="wk-btn"></button><button id="wkExit" class="wk-btn wk-exit"><span data-i18n="wk_exit"></span> ✕</button></div>
+    <div class="wk-actions"><button id="wkInfoBtn" class="wk-btn" aria-expanded="false" aria-controls="wkInfo" data-i18n-aria="wk_assume_t">i</button><button id="wkMode" class="wk-btn"></button><button id="wkExit" class="wk-btn wk-exit"><span data-i18n="wk_exit"></span> ✕</button></div>
   </div>
   <div id="wkLabels" class="wk-labels"></div>
   <aside class="wk-left"><p class="wk-cap" data-i18n="wk_rooms"></p><div id="wkLevels" class="wk-levels"></div><ul id="wkRooms" class="wk-rooms"></ul></aside>
@@ -235,10 +235,10 @@
     </div>
   </div>
   <div class="u-right">
-    <div class="u-tabs"><button class="on" data-m="floor" data-i18n="floor_plan"></button><button data-m="plan" data-i18n="unit_plan"></button><button data-m="int" data-i18n="interior"></button></div>
+    <div class="u-tabs"><button class="on" data-m="floor" data-i18n="floor_plan"></button><button data-m="plan" data-i18n="unit_plan"></button><button data-m="furn" data-i18n="furn_plan"></button><button data-m="int" data-i18n="interior"></button></div>
     <div class="u-img">
       <div class="u-floor" id="uFloor"><div class="bp"><div class="bp-img" id="uFloorImg"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none" id="uFloorSvg"></svg></div></div>
-      <img id="uPlan" alt="" class="hidden" /><img id="uInt" alt="" class="hidden" /><p class="u-empty hidden" id="uEmpty"></p>
+      <img id="uPlan" alt="" class="hidden" /><figure id="uFurnW" class="hidden"><canvas id="uFurn" role="img"></canvas><figcaption id="uFurnCap"></figcaption></figure><img id="uInt" alt="" class="hidden" /><p class="u-empty hidden" id="uEmpty"></p>
     </div>
   </div>
 </div>
