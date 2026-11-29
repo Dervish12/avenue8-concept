@@ -258,6 +258,60 @@
      ]
     }
    ]
+  },
+  "DX2": {
+   "floor": 28,
+   "rooms": [
+    {
+     "id": "DX2-L1-living",
+     "file": "DX2-living",
+     "u0": 0.4,
+     "northU": 0.526,
+     "outlook": "S-SE: Caspian bay, boulevard",
+     "hot": [
+      {
+       "to": "DX2-L1-terrace",
+       "u": 0.74,
+       "v": 0.56
+      },
+      {
+       "to": "DX2-L2-bedroom-3",
+       "u": 0.47,
+       "v": 0.47,
+       "up": true
+      }
+     ]
+    },
+    {
+     "id": "DX2-L1-terrace",
+     "file": "DX2-terrace",
+     "u0": 0.45,
+     "northU": 0.9,
+     "outlook": "E: city, sea",
+     "hot": [
+      {
+       "to": "DX2-L1-living",
+       "u": 0.6,
+       "v": 0.58
+      }
+     ]
+    },
+    {
+     "id": "DX2-L2-bedroom-3",
+     "file": "DX2-bed",
+     "u0": 0.5,
+     "northU": 0.444,
+     "outlook": "S-SW: sea, boulevard",
+     "hot": [
+      {
+       "to": "DX2-L1-living",
+       "u": 0.67,
+       "v": 0.55,
+       "down": true
+      }
+     ]
+    }
+   ]
   }
  }
 }
