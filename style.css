@@ -612,3 +612,6 @@ body.arr-riding .arr-disp, body.arr-pnl .arr-disp { display: flex; }
 .wk-real { background: rgba(216,185,138,.22); border-color: rgba(216,185,138,.7); }
 .wk-real .ai-tag, #uReal .ai-tag { font-style: normal; font-size: .82em; border: 1px solid currentColor; border-radius: 99px; padding: 1px 5px; margin-left: 4px; opacity: .8; }
 .wk-real[hidden] { display: none; }
+
+/* v8.4 arrival -> unit walk: side panels collapsed until the first interaction */
+body.wk-arr .wk-left, body.wk-arr .wk-right { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .4s var(--e), visibility 0s .4s; }
