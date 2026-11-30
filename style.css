@@ -615,3 +615,5 @@ body.arr-riding .arr-disp, body.arr-pnl .arr-disp { display: flex; }
 
 /* v8.4 arrival -> unit walk: side panels collapsed until the first interaction */
 body.wk-arr .wk-left, body.wk-arr .wk-right { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .4s var(--e), visibility 0s .4s; }
+/* v8.5: short landscape viewports (e.g. 800x450, phones sideways): keep the arrival actions top-right like desktop, not floating mid-screen */
+@media (max-width: 900px) and (max-height: 560px) and (min-aspect-ratio: 4/3) { .arr-acts { top: calc(10px + env(safe-area-inset-top)); bottom: auto; left: auto; right: calc(12px + env(safe-area-inset-right)); max-width: 55vw; justify-content: flex-end; align-items: flex-start; } .arr-acts button { height: 34px; min-height: 34px; } }
