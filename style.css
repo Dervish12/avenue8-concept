@@ -665,7 +665,15 @@ body.nav-open #navToggle { color: #f0e9e2; }
   #navToggle { display: grid; }
   #navPanel  { display: flex; visibility: hidden; }
   body.nav-open #navPanel { visibility: visible; opacity: 1; transform: none; }
+  /* hamburger əlavə olunandan sonra başlıqda yer azaldı:
+     loqo «AZ / EN» ilə üst-üstə düşürdü */
+  #hdr .logo img { max-width: 84px; height: auto; }
+  #hdr .right { gap: 10px; margin-left: 14px; }
+  #hdr .cta { padding: 9px 13px; font-size: 9.5px; letter-spacing: .1em; }
 }
+/* fokus halqası yalnız klaviatura ilə */
+#navToggle:focus { outline: none; }
+#navToggle:focus-visible { outline: 2px solid var(--rose, #d9b291); outline-offset: 3px; border-radius: 6px; }
 
 /* audit-fix: WebGL olmayan cihaz üçün izahlı ekran */
 .nogl { max-width: 540px; margin: auto; padding: 40px 28px; text-align: center; }
