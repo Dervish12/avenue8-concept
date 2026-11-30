@@ -18,12 +18,49 @@
 <link rel="preload" href="assets/fonts/Stardom-Regular.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="style.css" />
   <script src="config.js"></script>
-  <script type="module" crossorigin src="./assets/index-CdvZ8KQ3.js"></script>
+  <script type="module" crossorigin src="./assets/index-C7HZ_THd.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/motion-CiosYxfE.js">
   <link rel="modulepreload" crossorigin href="./assets/three-D9T_KygV.js">
   <link rel="modulepreload" crossorigin href="./assets/three-addons-teVYoVQn.js">
 </head>
 <body class="is-loading">
+<!-- audit-fix 2026-11-30: WebGL yoxlaması.
+     Problem: WebGL yaradıla bilməyəndə body.is-loading əbədi qalırdı,
+     ekranda 0%, heç bir izah yoxdur → lid itir, səbəb bilinmir. -->
+<script>
+(function () {
+  var ok = false;
+  try {
+    var c = document.createElement('canvas');
+    ok = !!(window.WebGL2RenderingContext && c.getContext('webgl2')) ||
+         !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
+  } catch (e) { ok = false; }
+  window.__a8NoWebGL = function () {
+    document.documentElement.classList.add('no-webgl');
+    document.body.classList.remove('is-loading');
+    var l = document.getElementById('loader');
+    if (!l || l.dataset.nogl) return;
+    l.dataset.nogl = '1';
+    l.innerHTML =
+      '<div class="nogl">' +
+      '<h2>3D tur bu brauzerd\u0259 a\u00e7\u0131la bilmir</h2>' +
+      '<p>Cihaz\u0131n\u0131z v\u0259 ya brauzeriniz WebGL d\u0259st\u0259kl\u0259mir. ' +
+      'Layih\u0259ni m\u0259rt\u0259b\u0259 planlar\u0131 v\u0259 qalereya il\u0259 n\u0259z\u0259rd\u0259n ke\u00e7ir\u0259 bil\u0259rsiniz.</p>' +
+      '<p class="nogl-a">' +
+      '<a href="#plans">M\u0259rt\u0259b\u0259 planlar\u0131</a> \u00b7 ' +
+      '<a href="#amenities">Qalereya</a> \u00b7 ' +
+      '<a href="#contact">Bax\u0131\u015fa yaz\u0131l</a></p></div>';
+  };
+  /* son qoruyucu: 45 saniyədən sonra hələ yüklənirsə — izah göstər */
+  addEventListener('DOMContentLoaded', function () {
+    setTimeout(function () {
+      if (document.body.classList.contains('is-loading')) window.__a8NoWebGL();
+    }, 45000);
+  });
+  if (ok) return;
+  addEventListener('DOMContentLoaded', window.__a8NoWebGL);
+})();
+</script>
 <div id="loader">
   <div class="ld-top"><img src="assets/logo.svg" alt="Avenue 8" /></div>
   <div class="ld-count"><span id="ldNum">0</span></div>
@@ -50,8 +87,17 @@
   <div class="right">
     <div class="lang"><button data-lang="az">AZ</button><span>/</span><button data-lang="en">EN</button></div>
     <a class="cta" data-go="contact"><span data-i18n="book"></span></a>
+    <button id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navPanel"><span></span></button>
   </div>
 </header>
+<nav id="navPanel" aria-label="Menu">
+  <a data-go="s-build" data-i18n="nav_tower"></a>
+  <a data-go="s-apartment" data-i18n="nav_apt"></a>
+  <a data-go="plans" data-i18n="nav_plans"></a>
+  <a data-go="amenities" data-i18n="nav_amen"></a>
+  <a data-go="location" data-i18n="nav_loc"></a>
+  <a class="cta" data-go="contact"><span data-i18n="book"></span></a>
+</nav>
 
 <div id="hud">
   <div class="hud-chap"><b id="chapNum">01</b><i></i><span id="chapName">Avenue 8</span></div>
