@@ -631,14 +631,18 @@ body.wk-arr .wk-left, body.wk-arr .wk-right { opacity: 0; visibility: hidden; po
 /* ═══ audit-fix 2026-11-30: mobil naviqasiya ═══
    Problem: @media(max-width:900px) daxilində «#hdr nav, .cta {display:none}»
    → telefonda nə menyu, nə də «Baxışa yazıl» düyməsi qalırdı. */
-#navToggle { display: none; background: none; border: 0; cursor: none; padding: 0; }
+#navToggle { display: none; position: relative; background: none; border: 0;
+  cursor: none; padding: 0; width: 44px; height: 44px; }
 #navToggle span, #navToggle::before, #navToggle::after {
-  content: ''; display: block; width: 20px; height: 1.5px; background: currentColor;
+  content: ''; position: absolute; left: 50%; top: 50%;
+  width: 20px; height: 1.5px; margin-left: -10px; background: currentColor;
   transition: transform .3s cubic-bezier(.3,0,.2,1), opacity .2s; }
-#navToggle span { margin: 5px 0; }
-body.nav-open #navToggle::before { transform: translateY(6.5px) rotate(45deg); }
+#navToggle::before { transform: translateY(-6px); }
+#navToggle span    { transform: translateY(0); }
+#navToggle::after  { transform: translateY(6px); }
+body.nav-open #navToggle::before { transform: translateY(0) rotate(45deg); }
 body.nav-open #navToggle span    { opacity: 0; }
-body.nav-open #navToggle::after  { transform: translateY(-6.5px) rotate(-45deg); }
+body.nav-open #navToggle::after  { transform: translateY(0) rotate(-45deg); }
 
 #navPanel { position: fixed; inset: 0; z-index: 120; display: none;
   flex-direction: column; justify-content: center; gap: 2px;
