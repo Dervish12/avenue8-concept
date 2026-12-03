@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Avenue 8 — panorama önbaxışı</title>
+<style>
+:root{--navy:#0e1626;--rose:#d9b291;--ink:#f2ece6;--dim:#8f98a8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--navy);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}
+#gl{position:fixed;inset:0;display:block;cursor:grab;touch-action:none}
+#gl.drag{cursor:grabbing}
+#top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:14px;
+ padding:12px 16px;background:linear-gradient(rgba(14,22,38,.92),rgba(14,22,38,0));pointer-events:none}
+#top>*{pointer-events:auto}
+.brand{font-size:12px;letter-spacing:.3em;color:var(--rose);text-transform:uppercase;white-space:nowrap}
+.tag{font-size:10px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;
+ border:1px solid rgba(217,178,145,.3);padding:3px 8px;border-radius:20px;white-space:nowrap}
+#name{margin-left:auto;font-size:13px;color:var(--ink);text-align:right}
+#name b{display:block;font-weight:500}
+#name span{font-size:10px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+#panel{position:fixed;left:0;right:0;bottom:0;z-index:10;max-height:42vh;overflow-y:auto;
+ background:rgba(10,16,30,.93);backdrop-filter:blur(14px);border-top:1px solid rgba(217,178,145,.18);
+ padding:10px 12px calc(12px + env(safe-area-inset-bottom));transition:transform .3s}
+#panel.hid{transform:translateY(calc(100% - 42px))}
+#bar{display:flex;align-items:center;gap:10px;padding:2px 2px 10px;cursor:pointer}
+#bar b{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
+#bar i{margin-left:auto;font-style:normal;color:var(--dim);font-size:12px}
+.grp{font-size:10px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase;margin:10px 2px 6px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}
+.row button{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);color:var(--ink);
+ border-radius:7px;padding:8px 9px;font:inherit;font-size:11.5px;text-align:left;cursor:pointer;transition:.15s}
+.row button:hover{border-color:var(--rose);background:rgba(217,178,145,.12)}
+.row button.on{border-color:var(--rose);background:rgba(217,178,145,.2)}
+#hint{position:fixed;left:50%;bottom:46vh;transform:translateX(-50%);z-index:9;font-size:11px;
+ letter-spacing:.12em;color:var(--dim);text-transform:uppercase;pointer-events:none;
+ background:rgba(10,16,30,.6);padding:6px 14px;border-radius:20px;transition:opacity .5s}
+#load{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--navy);
+ color:var(--dim);font-size:12px;letter-spacing:.2em;text-transform:uppercase;transition:opacity .4s}
+#load.off{opacity:0;pointer-events:none}
+#err{position:fixed;inset:0;z-index:30;display:none;place-items:center;text-align:center;padding:30px;background:var(--navy)}
+#err.on{display:grid}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="top">
+  <span class="brand">Avenue 8</span>
+  <span class="tag">Önbaxış · gündüz</span>
+  <div id="name"><b>—</b><span></span></div>
+</div>
+<div id="hint">Sürüşdürün · təkər = yaxınlaşdır</div>
+<div id="panel">
+  <div id="bar"><b>Otaqlar</b><i id="cnt"></i></div>
+  <div id="list"></div>
+</div>
+<div id="load">Yüklənir…</div>
+<div id="err"><div>
+  <h2 style="font-weight:300;margin-bottom:10px">360° baxış açıla bilmir</h2>
+  <p style="color:#8f98a8;font-size:13px">Cihazınız və ya brauzeriniz WebGL dəstəkləmir.</p>
+</div></div>
+
+<script type="module">
+import * as THREE from 'https://unpkg.com/three@0.169.0/build/three.module.js';
+
+const $ = s => document.querySelector(s);
+let ok = false;
+try { const c = document.createElement('canvas');
+  ok = !!(window.WebGL2RenderingContext && c.getContext('webgl2')) ||
+       !!(window.WebGLRenderingContext && c.getContext('webgl')); } catch(e){}
+if (!ok) { $('#err').classList.add('on'); $('#load').classList.add('off'); }
+else init();
+
+async function init(){
+  const rooms = await fetch('rooms.json').then(r=>r.json());
+  const TYPES = {A:'Tip A',B:'Tip B',C:'Tip C',D:'Tip D',E:'Tip E',F:'Tip F',
+                 DX1:'Dupleks 1',DX2:'Dupleks 2',PH:'Penthaus'};
+  const KIND = {balcony:'Balkon',bathroom:'Hamam',bedroom:'Yataq otağı',office:'Kabinet',
+                maid:'Xidmətçi otağı',terrace:'Terras',kitchen:'Mətbəx'};
+  const label = n => { for (const k in KIND) if (n.includes(k)) {
+      const m = n.match(/-(\d)$/); return KIND[k] + (m ? ' ' + m[1] : ''); } return n; };
+
+  const canvas = $('#gl');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setSize(innerWidth, innerHeight);
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(72, innerWidth/innerHeight, 0.1, 100);
+  const geo = new THREE.SphereGeometry(10, 64, 40); geo.scale(-1,1,1);
+  const mat = new THREE.MeshBasicMaterial();
+  scene.add(new THREE.Mesh(geo, mat));
+
+  let lon = 0, lat = 0, drag = null, tex = null;
+  const loader = new THREE.TextureLoader();
+  function load(f, name, type){
+    $('#load').classList.remove('off'); $('#load').textContent = 'Yüklənir…';
+    loader.load('img/'+f+'.webp', t => {
+      t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter;
+      if (tex) tex.dispose();
+      tex = t; mat.map = t; mat.needsUpdate = true;
+      $('#load').classList.add('off');
+      $('#name b').textContent = name;
+      $('#name span').textContent = TYPES[type] || type;
+      lon = 0; lat = 0;
+    }, undefined, () => { $('#load').textContent = 'Şəkil yüklənmədi'; });
+  }
+
+  // siyahı
+  const byType = {};
+  rooms.forEach(r => (byType[r.t] = byType[r.t] || []).push(r));
+  const list = $('#list');
+  $('#cnt').textContent = rooms.length + ' otaq';
+  Object.keys(TYPES).filter(t=>byType[t]).forEach(t => {
+    const h = document.createElement('div'); h.className='grp';
+    h.textContent = TYPES[t] + ' · ' + byType[t].length; list.appendChild(h);
+    const row = document.createElement('div'); row.className='row';
+    byType[t].forEach(r => {
+      const b = document.createElement('button');
+      b.textContent = label(r.n); b.dataset.f = r.f;
+      b.onclick = () => { list.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+        b.classList.add('on'); load(r.f, label(r.n), t);
+        if (innerWidth < 760) $('#panel').classList.add('hid'); };
+      row.appendChild(b);
+    });
+    list.appendChild(row);
+  });
+  const first = list.querySelector('button'); first.classList.add('on');
+  load(rooms[0].f, label(rooms[0].n), rooms[0].t);
+
+  $('#bar').onclick = () => $('#panel').classList.toggle('hid');
+
+  // idarəetmə
+  const down = e => { drag = {x:e.clientX, y:e.clientY, lon, lat}; canvas.classList.add('drag');
+    $('#hint').style.opacity = 0; };
+  const move = e => { if(!drag) return;
+    lon = drag.lon - (e.clientX-drag.x)*0.18;
+    lat = Math.max(-85, Math.min(85, drag.lat + (e.clientY-drag.y)*0.18)); };
+  const up = () => { drag = null; canvas.classList.remove('drag'); };
+  canvas.addEventListener('pointerdown', down);
+  addEventListener('pointermove', move); addEventListener('pointerup', up);
+  addEventListener('wheel', e => { cam.fov = Math.max(28, Math.min(92, cam.fov + e.deltaY*0.05));
+    cam.updateProjectionMatrix(); }, {passive:true});
+  addEventListener('resize', () => { cam.aspect = innerWidth/innerHeight;
+    cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+  (function tick(){
+    requestAnimationFrame(tick);
+    const p = THREE.MathUtils.degToRad(90 - lat), th = THREE.MathUtils.degToRad(lon);
+    cam.lookAt(Math.sin(p)*Math.cos(th), Math.cos(p), Math.sin(p)*Math.sin(th));
+    renderer.render(scene, cam);
+  })();
+}
+</script>
+</body>
+</html>
