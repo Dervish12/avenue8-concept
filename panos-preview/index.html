@@ -34,6 +34,15 @@ body{background:var(--navy);color:var(--ink);font:14px/1.5 -apple-system,BlinkMa
  border-radius:7px;padding:8px 9px;font:inherit;font-size:11.5px;text-align:left;cursor:pointer;transition:.15s}
 .row button:hover{border-color:var(--rose);background:rgba(217,178,145,.12)}
 .row button.on{border-color:var(--rose);background:rgba(217,178,145,.2)}
+#lights{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(42vh + 14px);z-index:11;
+ display:flex;gap:2px;background:rgba(10,16,30,.82);backdrop-filter:blur(12px);
+ border:1px solid rgba(217,178,145,.22);border-radius:30px;padding:3px;transition:bottom .3s}
+#panel.hid ~ #lights{bottom:58px}
+#lights button{background:none;border:0;color:var(--dim);font:inherit;font-size:10.5px;
+ letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:30px;cursor:pointer;transition:.18s}
+#lights button.on{background:var(--rose);color:#111a2e;font-weight:600}
+#lights button:not(.on):hover{color:var(--ink)}
+@media(max-width:620px){#lights button{padding:8px 10px;font-size:9.5px;letter-spacing:.08em}}
 #hint{position:fixed;left:50%;bottom:46vh;transform:translateX(-50%);z-index:9;font-size:11px;
  letter-spacing:.12em;color:var(--dim);text-transform:uppercase;pointer-events:none;
  background:rgba(10,16,30,.6);padding:6px 14px;border-radius:20px;transition:opacity .5s}
@@ -50,6 +59,12 @@ body{background:var(--navy);color:var(--ink);font:14px/1.5 -apple-system,BlinkMa
   <span class="brand">Avenue 8</span>
   <span class="tag">Önbaxış · gündüz</span>
   <div id="name"><b>—</b><span></span></div>
+</div>
+<div id="lights">
+  <button data-l="morning">Səhər</button>
+  <button data-l="day" class="on">Gündüz</button>
+  <button data-l="sunset">Gün batımı</button>
+  <button data-l="night">Gecə</button>
 </div>
 <div id="hint">Sürüşdürün · təkər = yaxınlaşdır</div>
 <div id="panel">
@@ -93,17 +108,20 @@ async function init(){
   scene.add(new THREE.Mesh(geo, mat));
 
   let lon = 0, lat = 0, drag = null, tex = null;
+  let cur = null, light = 'day';
   const loader = new THREE.TextureLoader();
-  function load(f, name, type){
+  function load(f, name, type, keepView){
     $('#load').classList.remove('off'); $('#load').textContent = 'Yüklənir…';
-    loader.load('img/'+f+'.webp', t => {
+    const file = light === 'day' ? f : f + '-' + light;
+    loader.load('img/'+file+'.webp', t => {
       t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter;
       if (tex) tex.dispose();
       tex = t; mat.map = t; mat.needsUpdate = true;
       $('#load').classList.add('off');
       $('#name b').textContent = name;
       $('#name span').textContent = TYPES[type] || type;
-      lon = 0; lat = 0;
+      cur = {f, name, type};
+      if (!keepView) { lon = 0; lat = 0; }   // işıq dəyişəndə baxış bucağı qalsın
     }, undefined, () => { $('#load').textContent = 'Şəkil yüklənmədi'; });
   }
 
@@ -130,6 +148,17 @@ async function init(){
   load(rooms[0].f, label(rooms[0].n), rooms[0].t);
 
   $('#bar').onclick = () => $('#panel').classList.toggle('hid');
+
+  // işıq keçidi — baxış bucağını saxlayır
+  document.querySelectorAll('#lights button').forEach(b => {
+    b.onclick = () => {
+      if (b.classList.contains('on')) return;
+      document.querySelectorAll('#lights button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on'); light = b.dataset.l;
+      $('.tag').textContent = 'Önbaxış · ' + b.textContent;
+      if (cur) load(cur.f, cur.name, cur.type, true);
+    };
+  });
 
   // idarəetmə
   const down = e => { drag = {x:e.clientX, y:e.clientY, lon, lat}; canvas.classList.add('drag');
